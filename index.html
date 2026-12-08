@@ -1,0 +1,182 @@
+<!doctype html>
+<!-- Sangeetha Pareekshe welcome page (public, GitHub Pages). One static file: no scripts from
+     other sites, no tracking, no cookies. Brand per the app's BRANDING.md (teal, marigold sparingly,
+     ivory, ink; logo files used as they are). The only script is the light/dark toggle. -->
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sangeetha Pareekshe · ಸಂಗೀತ ಪರೀಕ್ಷೆ · Carnatic exam practice</title>
+<meta name="description" content="Daily practice and mock exams for the Karnataka Sangeeta Pravesha Carnatic vocal exams, Levels 1–4. Built so a parent who doesn't know Carnatic music can still be the examiner.">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#0E5A5F">
+<meta property="og:title" content="Sangeetha Pareekshe · Carnatic exam practice">
+<meta property="og:description" content="Daily practice and mock exams for the Karnataka Sangeeta Pravesha Carnatic vocal exams, Levels 1–4.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="logo/png/social-card-1200x630.png">
+<link rel="icon" href="logo/favicon.ico" sizes="any">
+<link rel="icon" href="logo/svg/sangeetha-pareekshe-favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="logo/png/apple-touch-icon-180.png">
+<style>
+:root{
+  color-scheme: light dark;
+  --bg: light-dark(#FBF6EC, #0D1416);
+  --card: light-dark(#FFFFFF, #132023);
+  --ink: light-dark(#13211F, #E6E9EA);
+  --muted: light-dark(#4a5856, #a3afb4);
+  --line: light-dark(#e4dccb, #2d3a3e);
+  --brand: light-dark(#0E5A5F, #5CC2C9);
+  --on-brand: light-dark(#FFFFFF, #0D1416);
+  --marigold: #E8A33D;
+}
+:root[data-theme=light]{ color-scheme: light; }
+:root[data-theme=dark]{ color-scheme: dark; }
+*{ box-sizing: border-box; }
+body{ margin: 0; background: var(--bg); color: var(--ink); font: 17px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; -webkit-font-smoothing: antialiased; }
+.serif, h1, h2, h3{ font-family: Fraunces, "Iowan Old Style", "Palatino Linotype", Georgia, serif; font-weight: 600; }
+h2{ color: var(--brand); font-size: clamp(26px, 3.4vw, 34px); line-height: 1.2; margin: 0 0 10px; text-wrap: balance; }
+h3{ font-size: 19px; margin: 0 0 4px; }
+a{ color: var(--brand); }
+.wrap{ max-width: 1040px; margin: 0 auto; padding: 0 22px; }
+.top{ position: sticky; top: 0; z-index: 5; background: color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
+.top .wrap{ display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-top: 10px; padding-bottom: 10px; }
+.top img{ height: 88px; width: auto; display: block; margin: -14px 0 -14px -14px; } /* the file has built-in clear space; same size as the app header */
+@media (max-width: 600px){ .top img{ height: 60px; margin: -8px 0 -8px -10px; } }
+.logo-dark{ display: none !important; }
+:root[data-theme=dark] .logo-light{ display: none !important; } :root[data-theme=dark] .logo-dark{ display: block !important; }
+@media (prefers-color-scheme: dark){ :root:not([data-theme=light]) .logo-light{ display: none !important; } :root:not([data-theme=light]) .logo-dark{ display: block !important; } }
+.acts{ display: flex; gap: 10px; align-items: center; }
+.btn{ display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 10px 20px; border-radius: 12px; font-weight: 700; text-decoration: none; border: 1px solid var(--brand); background: var(--brand); color: var(--on-brand); }
+.btn.ghost{ background: transparent; color: var(--brand); }
+.btn.lg{ font-size: 18px; padding: 14px 28px; }
+.tbtn{ width: 44px; height: 44px; border-radius: 12px; border: 1px solid var(--line); background: var(--card); color: var(--ink); font-size: 18px; cursor: pointer; }
+.btn:focus-visible, .tbtn:focus-visible, a:focus-visible{ outline: 3px solid var(--marigold); outline-offset: 2px; }
+.hero{ text-align: center; padding: 56px 0 36px; }
+.hero img{ width: min(360px, 80vw); height: auto; }
+.hero .tag{ font-size: clamp(19px, 2.6vw, 24px); max-width: 34ch; margin: 18px auto 8px; text-wrap: balance; }
+.hero .lede{ color: var(--muted); max-width: 60ch; margin: 0 auto 26px; text-wrap: balance; }
+.cta{ display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+.small{ font-size: 14px; color: var(--muted); }
+section{ padding: 40px 0; border-top: 1px solid var(--line); }
+.grid{ display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; margin-top: 18px; }
+.card{ background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 18px 20px; }
+.card p{ margin: 4px 0 0; color: var(--muted); }
+.ico{ font-size: 26px; line-height: 1; margin-bottom: 8px; }
+.levels{ width: 100%; border-collapse: collapse; margin-top: 14px; background: var(--card); border-radius: 14px; overflow: hidden; }
+.levels th, .levels td{ text-align: left; padding: 10px 14px; border-bottom: 1px solid var(--line); vertical-align: top; }
+.levels th{ font-size: 14px; color: var(--muted); font-weight: 700; }
+.scroll{ overflow-x: auto; }
+ol.steps{ counter-reset: s; list-style: none; padding: 0; display: grid; gap: 12px; margin: 18px 0 0; }
+ol.steps li{ counter-increment: s; display: grid; grid-template-columns: 40px 1fr; gap: 12px; align-items: start; }
+ol.steps li::before{ content: counter(s); width: 36px; height: 36px; border-radius: 50%; background: var(--marigold); color: #13211F; font-weight: 800; display: grid; place-items: center; }
+ul.promise{ padding-left: 0; list-style: none; display: grid; gap: 10px; margin: 14px 0 0; }
+ul.promise li{ padding-left: 30px; position: relative; }
+ul.promise li::before{ content: "✓"; position: absolute; left: 4px; color: var(--brand); font-weight: 800; }
+.mark-line{ border-left: 4px solid var(--marigold); padding-left: 14px; }
+footer{ border-top: 1px solid var(--line); padding: 26px 0 40px; color: var(--muted); font-size: 14px; }
+footer .wrap{ display: flex; gap: 10px 22px; flex-wrap: wrap; justify-content: space-between; }
+@media (max-width: 600px){ .top .btn{ display: none; } .hero{ padding-top: 36px; } }
+</style>
+<script>
+  // Light by default; a saved choice wins (try/catch: private mode must not break the page).
+  try { var t = localStorage.getItem('sp_theme'); if (t) document.documentElement.dataset.theme = t; else document.documentElement.dataset.theme = 'light'; } catch (e) { document.documentElement.dataset.theme = 'light'; }
+</script>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a href="#" aria-label="Sangeetha Pareekshe, top of page">
+      <img class="logo-light" src="logo/svg/sangeetha-pareekshe-horizontal.svg" alt="Sangeetha Pareekshe">
+      <img class="logo-dark" src="logo/svg/sangeetha-pareekshe-horizontal-on-dark.svg" alt="Sangeetha Pareekshe">
+    </a>
+    <div class="acts">
+      <a class="btn" href="https://sangeetha-pareekshe.web.app/">Open the app</a>
+      <button class="tbtn" id="theme" type="button" aria-label="Switch light or dark">◐</button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <div class="wrap hero">
+    <img src="logo/svg/sangeetha-pareekshe-stacked.svg" alt="Sangeetha Pareekshe · ಸಂಗೀತ ಪರೀಕ್ಷೆ" class="logo-light" style="margin:0 auto">
+    <img src="logo/svg/sangeetha-pareekshe-mark-on-dark.svg" alt="Sangeetha Pareekshe" class="logo-dark" style="margin:0 auto;width:160px">
+    <p class="tag serif">Ten minutes a day towards the Karnataka Sangeeta Pravesha Carnatic vocal exams.</p>
+    <p class="lede">Daily practice and mock oral and practical papers for Levels 1–4, built from your child's own repertoire. Anyone can be the examiner, even without knowing Carnatic music: the correct answer is always shown in plain language.</p>
+    <div class="cta">
+      <a class="btn lg" href="https://sangeetha-pareekshe.web.app/">Open the app · sign in with Google</a>
+      <a class="btn lg ghost" href="#how">How it works</a>
+    </div>
+    <p class="small" style="margin-top:14px">No ads · works on a phone, tablet or laptop</p>
+  </div>
+
+  <section>
+    <div class="wrap">
+      <h2>What's inside</h2>
+      <div class="grid">
+        <div class="card"><div class="ico" aria-hidden="true">📅</div><h3>Daily practice</h3><p>A short mixed session every day: questions to answer aloud, items to sing, a tala to show. Wrong answers come back the next day; right ones come back less often.</p></div>
+        <div class="card"><div class="ico" aria-hidden="true">🎲</div><h3>Mock oral papers</h3><p>Fresh papers in the official format, from chosen or random pieces, plus ready-made sets. Each question has a Show answer button and Correct / Partly / Wrong marking.</p></div>
+        <div class="card"><div class="ico" aria-hidden="true">🎤</div><h3>Mock practical papers</h3><p>The singing paper with examiner's-choice items picked for you, marks per item, and a checklist a non-musician can follow.</p></div>
+        <div class="card"><div class="ico" aria-hidden="true">🎼</div><h3>Cheat sheets</h3><p>Raga scales and features, talas and how to show them with the hand, composers and their mudras, and a question bank of trick questions.</p></div>
+        <div class="card"><div class="ico" aria-hidden="true">👂</div><h3>Listening and hand</h3><p>Ear training (name the raga from its scale), a tanpura at the singer's shruti, a tala animation for all the alankara talas, a mudra quiz and timed notation writing.</p></div>
+        <div class="card"><div class="ico" aria-hidden="true">📤</div><h3>Progress to share</h3><p>Streak, calendar, accuracy by topic and score charts. A one-file report to send to the Guru, or save as a PDF.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2>All four levels</h2>
+      <p>Exam formats follow the official evaluation sheets and syllabus (effective 2026). Your child's pieces come from the repertoire you submit.</p>
+      <div class="scroll">
+        <table class="levels">
+          <tr><th>Level</th><th>Papers</th><th>Mode</th></tr>
+          <tr><td><b>1 · Prathama</b></td><td>Practical 75 + Oral 25</td><td>Virtual</td></tr>
+          <tr><td><b>2 · Dwiteeya</b></td><td>Practical 75 + Oral 25</td><td>Virtual</td></tr>
+          <tr><td><b>3 · Truteeya</b></td><td>Practical 100 + Oral 50</td><td>Virtual</td></tr>
+          <tr><td><b>4 · Chaturtha</b></td><td>Practical 150 + Oral 50 + Aural 100</td><td>In person</td></tr>
+        </table>
+      </div>
+      <p class="small">Theory papers are listed but not practised yet.</p>
+    </div>
+  </section>
+
+  <section id="how">
+    <div class="wrap">
+      <h2>How to start</h2>
+      <ol class="steps">
+        <li><div><b>Sign in with Google</b> at <a href="https://sangeetha-pareekshe.web.app/">sangeetha-pareekshe.web.app</a>.</div></li>
+        <li><div><b>Add your child</b>: first name, level and shruti. Then add the pieces: import the Word repertoire you submitted, or fill in a form shaped like the official one. Ragas, talas and composers are picked from a checked list, never typed.</div></li>
+        <li><div><b>Practise a little every day.</b> Read each question aloud, let your child answer, press Show answer, then mark it. Try a full mock paper as the exam gets close.</div></li>
+      </ol>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2>Simple promises</h2>
+      <ul class="promise">
+        <li>No ads, no tracking, no selling of data.</li>
+        <li>The only personal detail collected is the email you sign in with. Your child's first name, pieces and progress are visible only to your account.</li>
+        <li>Facts come from a checked library. Anything not yet confirmed is marked "not yet confirmed": check it with your Guru, whose teaching is what the examiner expects.</li>
+      </ul>
+      <p class="mark-line small" style="margin-top:22px">Sangeetha Pareekshe is an independent practice tool. It is not affiliated with or endorsed by Sangeeta Bharati; the exam's name is used only to say which exam it helps with.</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 yoggit · <a href="license.html">Licence</a></span>
+    <span>Questions or a raga, tala or composer to add: <a href="mailto:support.ythr@gmail.com">support.ythr@gmail.com</a></span>
+  </div>
+</footer>
+
+<script>
+  document.getElementById('theme').addEventListener('click', function () {
+    var next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+    document.documentElement.dataset.theme = next;
+    try { localStorage.setItem('sp_theme', next); } catch (e) { /* this visit only */ }
+  });
+</script>
+</body>
+</html>
